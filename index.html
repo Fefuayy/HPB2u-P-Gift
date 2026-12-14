@@ -1,290 +1,618 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Birthday P'Gift</title>
+
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  overflow:hidden;
+  background:#000;
+  color:white;
+  font-family:Georgia,serif;
 }
-body {
-  margin: 0;
-  min-height: 100vh;
-  overflow: hidden;
-  background: #02010a;
-  color: white;
-  font-family: Arial, sans-serif;
-  transition: background 3s ease;
+
+.scene{
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  min-height:480px;
+  overflow:hidden;
+  background:#000;
+  transition:background 2s;
 }
-.scene {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+
+.scene.bright{
   background:
-    radial-gradient(ellipse at center, #17102c 0%, #05030d 55%, #000 100%);
-  transition: background 3s ease;
+    radial-gradient(ellipse at 50% 70%,#54305f 0%,#21132e 48%,#080511 100%);
 }
-.scene.bright {
-  background:
-    radial-gradient(ellipse at center,
-      #684080 0%,
-      #251438 38%,
-      #090615 80%,
-      #02010a 100%);
+
+/* แสงเทียน */
+.candle-light{
+  position:absolute;
+  z-index:1;
+  width:280px;
+  height:280px;
+  left:50%;
+  top:45%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(
+    circle,
+    #ffcf7040 0%,
+    #ff9d3030 20%,
+    #ff7b1612 45%,
+    transparent 72%
+  );
+  filter:blur(12px);
+  transition:opacity .5s;
 }
+
+.candle-light.off{opacity:0}
+
 /* ดาว */
-.stars {
-  position: absolute;
-  inset: 0;
+.stars{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity 2s;
   background-image:
-    radial-gradient(2px 2px at 20% 30%, white 90%, transparent),
-    radial-gradient(2px 2px at 70% 20%, white 90%, transparent),
-    radial-gradient(2px 2px at 80% 70%, white 90%, transparent),
-    radial-gradient(2px 2px at 30% 80%, white 90%, transparent),
-    radial-gradient(2px 2px at 50% 50%, white 90%, transparent);
-  background-size: 180px 180px;
-  opacity: .4;
-  animation: twinkle 3s infinite alternate;
+    radial-gradient(2px 2px at 15% 20%,#fff 80%,transparent),
+    radial-gradient(2px 2px at 80% 15%,#ffe6bd 80%,transparent),
+    radial-gradient(1px 1px at 65% 35%,#fff 80%,transparent),
+    radial-gradient(2px 2px at 25% 60%,#fff 80%,transparent),
+    radial-gradient(1px 1px at 90% 65%,#fff 80%,transparent);
 }
-@keyframes twinkle {
-  from { opacity: .15; }
-  to { opacity: .7; }
+
+.bright .stars{opacity:.45}
+
+/* ตัวอักษรฉากหลัง */
+.rain{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  overflow:hidden;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 2s;
 }
-/* แสง */
-.glow {
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  border-radius: 50%;
-  background: #ffb7ed;
-  filter: blur(100px);
-  opacity: 0;
-  transition: opacity 4s ease;
+
+.bright .rain{opacity:1}
+
+.rain-column{
+  position:absolute;
+  top:-400px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  color:#f9c8e9;
+  font-family:Georgia,serif;
+  font-weight:bold;
+  text-shadow:
+    0 0 8px #ffb5e8,
+    0 0 18px #d77aff;
+  animation:columnFall linear infinite;
 }
-.bright .glow {
-  opacity: .35;
+
+.rain-column span{
+  display:block;
+  opacity:0;
+  animation:letterAppear .8s ease forwards;
+  animation-delay:var(--delay);
 }
-/* เทียน */
-.candle-area {
-  position: absolute;
-  bottom: 12%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  z-index: 5;
-  transition: opacity 1s ease, transform 1s ease;
+
+.rain-column .letter-space{
+  height:13px;
 }
-.candle {
-  width: 22px;
-  height: 105px;
-  border-radius: 7px;
-  background: repeating-linear-gradient(
-    45deg,
-    #fff1d6 0px,
-    #fff1d6 8px,
-    #ff9fcf 8px,
-    #ff9fcf 16px
+
+@keyframes letterAppear{
+  from{
+    opacity:0;
+    transform:translateY(-12px);
+  }
+  to{
+    opacity:.55;
+    transform:translateY(0);
+  }
+}
+
+@keyframes columnFall{
+  0%{
+    transform:translateY(-100px);
+  }
+  100%{
+    transform:translateY(130vh);
+  }
+}
+
+/* เทียนเริ่มต้น */
+.intro{
+  position:absolute;
+  z-index:10;
+  top:45%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  transition:opacity .7s;
+}
+
+.candle{
+  position:relative;
+  width:24px;
+  height:115px;
+  border-radius:7px;
+  background:repeating-linear-gradient(
+    135deg,#fff0d5 0 8px,#d995ba 8px 15px
   );
-  box-shadow: 0 0 20px #ff9fcf;
-  position: relative;
+  box-shadow:0 0 15px #ffb6df55;
 }
-.wick {
-  width: 3px;
-  height: 13px;
-  background: #333;
-  position: absolute;
-  top: -11px;
-  left: 9px;
+
+.flame{
+  position:absolute;
+  top:-38px;
+  left:2px;
+  width:20px;
+  height:35px;
+  border-radius:50% 50% 45% 45%;
+  background:radial-gradient(
+    ellipse at 50% 70%,
+    white 0%,
+    #ffe98a 30%,
+    #ff9636 70%,
+    transparent 75%
+  );
+  filter:drop-shadow(0 0 14px #ffb13b);
+  animation:flicker .13s infinite alternate;
 }
-.flame {
-  position: absolute;
-  width: 20px;
-  height: 32px;
-  background: radial-gradient(ellipse at 50% 70%, #fff 0%, #ffe77b 35%, #ff8a24 70%, transparent 100%);
-  border-radius: 50% 50% 45% 45%;
-  top: -42px;
-  left: 1px;
-  filter: drop-shadow(0 0 15px #ffb52e);
-  animation: flicker .15s infinite alternate;
+
+@keyframes flicker{
+  from{transform:rotate(-5deg) scale(.95)}
+  to{transform:rotate(5deg) scale(1.08)}
 }
-@keyframes flicker {
-  from { transform: scale(1) rotate(-4deg); }
-  to { transform: scale(.85, 1.1) rotate(4deg); }
+
+.intro p{
+  font-family:Arial,sans-serif;
+  letter-spacing:4px;
+  font-size:13px;
+  color:#f8d8ee;
+  margin-top:25px;
 }
-.candle-shadow {
-  width: 100px;
-  height: 20px;
-  border-radius: 50%;
-  background: #ffb2e8;
-  filter: blur(20px);
-  margin-top: 10px;
+
+.blow{
+  position:absolute;
+  z-index:20;
+  top:68%;
+  left:50%;
+  transform:translateX(-50%);
+  padding:14px 35px;
+  border:1px solid #f8c8e8;
+  border-radius:40px;
+  color:white;
+  background:linear-gradient(135deg,#a65d9d,#623d86);
+  font-size:16px;
+  letter-spacing:1px;
+  box-shadow:0 0 25px #d68bdf66;
+  cursor:pointer;
+  transition:opacity .5s;
 }
-/* ปุ่ม */
-.blow-btn {
-  position: absolute;
-  bottom: 4%;
-  padding: 14px 35px;
-  border: 1px solid #ffe4a8;
-  border-radius: 40px;
-  background: linear-gradient(135deg, #ffe4a8, #d79a48);
-  color: #29152c;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 0 25px #ffc66c66;
-  z-index: 10;
-  transition: .3s;
+
+/* แสงใต้เค้ก */
+.glow{
+  position:absolute;
+  z-index:3;
+  width:min(100vw,1000px);
+  height:300px;
+  bottom:-80px;
+  left:50%;
+  transform:translateX(-50%);
+  background:radial-gradient(
+    ellipse,
+    rgba(255,170,245,.4),
+    transparent 70%
+  );
+  filter:blur(25px);
+  opacity:0;
+  transition:opacity 2s;
 }
-.blow-btn:hover {
-  transform: scale(1.08);
-  box-shadow: 0 0 35px #ffc66c;
+
+.bright .glow{opacity:1}
+
+/* พื้นที่เค้ก */
+.cake-area{
+  position:absolute;
+  z-index:8;
+  width:min(94vw,1000px);
+  height:min(43vh,370px);
+  min-height:220px;
+  left:50%;
+  bottom:-100%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  transition:bottom 2.8s cubic-bezier(.18,.8,.25,1);
 }
-.intro-text {
-  position: absolute;
-  top: 17%;
-  text-align: center;
-  color: #ffe7c2;
-  letter-spacing: 4px;
-  font-size: 14px;
-  z-index: 3;
+
+.cake-area.rise{bottom:5%}
+
+.cake{
+  position:relative;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  filter:drop-shadow(0 15px 18px #000a);
 }
-/* เค้ก */
-.cake-wrap {
-  position: absolute;
-  bottom: -500px;
-  width: 310px;
-  height: 330px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  perspective: 900px;
-  opacity: 0;
-  z-index: 4;
+
+/* ชั้นเค้กจากตัวอักษร */
+.tier{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:0 4px;
+  overflow:visible;
 }
-.cake-wrap.rise {
-  animation: cakeRise 3s cubic-bezier(.2,.8,.2,1) forwards;
+
+/* จำกัดความกว้างแต่ละชั้น ไม่ให้มีเส้นยื่น */
+.tier.top{
+  width:52%;
+  z-index:3;
 }
-@keyframes cakeRise {
-  0% {
-    bottom: -500px;
-    opacity: 0;
-    transform: scale(.7) rotateX(15deg);
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    bottom: 17%;
-    opacity: 1;
-    transform: scale(1) rotateX(0);
-  }
+
+.tier.middle{
+  width:76%;
+  z-index:2;
 }
-.cake {
-  position: relative;
-  width: 250px;
-  height: 190px;
-  transform-style: preserve-3d;
+
+.tier.bottom{
+  width:94%;
+  z-index:1;
 }
-/* ชั้นล่าง */
-.cake-bottom {
-  position: absolute;
-  width: 250px;
-  height: 105px;
-  bottom: 0;
-  background: linear-gradient(90deg, #9d397c, #f7a8d7 45%, #a63c83);
-  border-radius: 12px 12px 35px 35px;
-  box-shadow: inset -15px 0 20px #67214d, 0 25px 30px #0008;
+
+/* ตัวหนังสือสร้างเนื้อเค้ก */
+.word-row{
+  position:relative;
+  display:block;
+  width:max-content;
+  max-width:100%;
+  text-align:center;
+  white-space:nowrap;
+  line-height:.9;
+  font-family:Georgia,serif;
+  font-weight:1000;
+  letter-spacing:-.7px;
+
+  background:linear-gradient(
+    180deg,
+    #fffdf4 0%,
+    #ffe6ee 13%,
+    #f8a9d0 32%,
+    #dc78b0 52%,
+    #a94e89 75%,
+    #71345f 100%
+  );
+
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+
+  -webkit-text-stroke:.5px #ffe5f3;
+
+  text-shadow:
+    0 1px 0 #f6c1dc,
+    0 2px 0 #d87eaf,
+    0 4px 0 #a64d82,
+    0 6px 0 #713653,
+    0 8px 5px #35152e,
+    0 0 12px #ffb7e5;
 }
-.cake-bottom::before {
-  content: "";
-  position: absolute;
-  top: -20px;
-  width: 250px;
-  height: 45px;
-  border-radius: 50%;
-  background: linear-gradient(90deg, #ffbde3, #fff0fa, #d76db0);
+
+/* ขนาดตัวอักษรแต่ละชั้น */
+.tier.top .word-row{
+  font-size:clamp(11px,1.8vw,19px);
 }
-/* ชั้นบน */
-.cake-top {
-  position: absolute;
-  width: 190px;
-  height: 75px;
-  left: 30px;
-  bottom: 85px;
-  border-radius: 12px 12px 25px 25px;
-  background: linear-gradient(90deg, #6d3caa, #c89bff 50%, #7843b5);
-  box-shadow: inset -12px 0 18px #48236e;
+
+.tier.middle .word-row{
+  font-size:clamp(13px,2.2vw,23px);
 }
-.cake-top::before {
-  content: "";
-  position: absolute;
-  top: -20px;
-  width: 190px;
-  height: 42px;
-  border-radius: 50%;
-  background: linear-gradient(90deg, #e4caff, #fff, #bd94f2);
+
+.tier.bottom .word-row{
+  font-size:clamp(15px,2.6vw,28px);
 }
-/* ครีมไหล */
-.cream {
-  position: absolute;
-  top: -2px;
-  left: 20px;
-  width: 210px;
-  height: 25px;
-  border-radius: 50%;
-  background: #fff0fa;
-  z-index: 2;
-}
-.cream span {
-  position: absolute;
-  width: 18px;
-  height: 30px;
-  background: #fff0fa;
-  border-radius: 0 0 15px 15px;
-}
-.cream span:nth-child(1) { left: 20px; height: 35px; }
-.cream span:nth-child(2) { left: 75px; height: 27px; }
-.cream span:nth-child(3) { left: 140px; height: 34px; }
-.cream span:nth-child(4) { left: 180px; height: 26px; }
-/* ตกแต่งหน้าเค้ก */
-.cherry {
-  position: absolute;
-  top: -35px;
-  left: 80px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #ffb5d2, #d41458 70%);
-  box-shadow: 0 0 10px #ff4e91;
-  z-index: 4;
-}
-.cherry::after {
-  content: "";
-  position: absolute;
-  width: 12px;
-  height: 15px;
-  border-left: 2px solid #8bd17c;
-  border-radius: 50%;
-  top: -12px;
-  left: 8px;
-}
+
+.word-row:nth-child(odd){filter:brightness(1.08)}
+.word-row:nth-child(even){filter:brightness(.94)}
+
 /* เทียนบนเค้ก */
-.cake-candle {
-  position: absolute;
-  width: 9px;
-  height: 48px;
-  background: repeating-linear-gradient(
-    45deg, white 0 5px, #f2a4d2 5px 10px
+.top-candle{
+  position:absolute;
+  z-index:10;
+  width:15px;
+  height:65px;
+  top:-72px;
+  left:50%;
+  transform:translateX(-50%);
+  border-radius:5px;
+  background:repeating-linear-gradient(
+    135deg,#fff1d5 0 7px,#d78bb7 7px 13px
   );
-  left: 120px;
-  top: -65px;
-  border-radius: 4px;
+  box-shadow:0 0 12px #ffc7e9;
 }
-.cake-candle::before {
-  content: "";
-  position
+
+.top-candle::before{
+  content:"";
+  position:absolute;
+  width:20px;
+  height:28px;
+  top:-28px;
+  left:-3px;
+  border-radius:50% 50% 45% 45%;
+  background:radial-gradient(
+    ellipse at 50% 70%,white,#fff1a0 35%,#ff9638 70%,transparent
+  );
+  filter:drop-shadow(0 0 10px #ffb13b);
+  animation:flicker .15s infinite alternate;
+}
+
+/* เงาใต้เค้ก */
+.cake-shadow{
+  position:absolute;
+  bottom:-12px;
+  width:85%;
+  height:25px;
+  border-radius:50%;
+  background:radial-gradient(ellipse,#0009,transparent 70%);
+  filter:blur(8px);
+}
+
+/* ข้อความด้านบน */
+.message{
+  position:absolute;
+  z-index:15;
+  top:5%;
+  width:100%;
+  text-align:center;
+  opacity:0;
+  transform:translateY(-15px);
+  transition:all 1.4s;
+  pointer-events:none;
+}
+
+.message.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.message h1{
+  margin:0;
+  padding:0 8px;
+  font-family:Arial,sans-serif;
+  font-size:clamp(21px,4.5vw,43px);
+  letter-spacing:2px;
+  color:#ffe6f4;
+  text-shadow:0 0 10px #ffb8e8,0 0 30px #e38bff;
+}
+
+/* พลุ */
+.firework{
+  position:absolute;
+  z-index:12;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:
+    0 -35px #ffb8e8,
+    25px -25px #ffe9a9,
+    35px 0 #fff,
+    25px 25px #ffb8e8,
+    0 35px #ffe9a9,
+    -25px 25px #fff,
+    -35px 0 #ffb8e8,
+    -25px -25px #ffe9a9;
+  animation:boom 1.5s ease-out forwards;
+}
+
+@keyframes boom{
+  0%{transform:scale(.1);opacity:1}
+  100%{transform:scale(1.8);opacity:0}
+}
+
+/* มือถือและแท็บเล็ต */
+@media(max-width:600px){
+  .cake-area{
+    width:94vw;
+    height:40vh;
+    min-height:220px;
+  }
+
+  .cake-area.rise{bottom:7%}
+
+  .tier.top{width:54%}
+  .tier.middle{width:78%}
+  .tier.bottom{width:94%}
+
+  .tier.top .word-row{
+    font-size:clamp(9px,2.5vw,14px);
+  }
+
+  .tier.middle .word-row{
+    font-size:clamp(11px,3vw,17px);
+  }
+
+  .tier.bottom .word-row{
+    font-size:clamp(13px,3.3vw,19px);
+  }
+
+  .message h1{letter-spacing:0}
+}
+
+@media(min-width:700px) and (min-height:900px){
+  .cake-area{
+    height:43vh;
+    max-width:1000px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="scene" id="scene">
+
+  <div class="candle-light" id="candleLight"></div>
+  <div class="stars"></div>
+  <div class="rain" id="rain"></div>
+  <div class="glow"></div>
+
+  <div class="intro" id="intro">
+    <div class="candle">
+      <div class="flame" id="flame"></div>
+    </div>
+    <p>MAKE A WISH</p>
+  </div>
+
+  <button class="blow" id="blow">เป่าเทียน ✨</button>
+
+  <div class="message" id="message">
+    <h1>HAPPY BIRTHDAY 2 P'GIFT</h1>
+  </div>
+
+  <div class="cake-area" id="cakeArea">
+    <div class="cake">
+
+      <div class="tier top" id="topTier">
+        <div class="top-candle"></div>
+      </div>
+
+      <div class="tier middle" id="middleTier"></div>
+
+      <div class="tier bottom" id="bottomTier"></div>
+
+      <div class="cake-shadow"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const scene=document.getElementById("scene");
+const intro=document.getElementById("intro");
+const flame=document.getElementById("flame");
+const blow=document.getElementById("blow");
+const cakeArea=document.getElementById("cakeArea");
+const message=document.getElementById("message");
+const candleLight=document.getElementById("candleLight");
+const rain=document.getElementById("rain");
+
+/* สร้างเค้กจากตัวหนังสือ */
+function createTextCake(id,rows){
+  const tier=document.getElementById(id);
+
+  for(let i=0;i<rows;i++){
+    const line=document.createElement("div");
+    line.className="word-row";
+    line.textContent="HAPPY BIRTHDAY";
+    tier.appendChild(line);
+  }
+}
+
+/* เค้ก 3 ชั้น แบบกว้างและเตี้ย */
+createTextCake("topTier",2);
+createTextCake("middleTier",3);
+createTextCake("bottomTier",4);
+
+/* สร้างตัวอักษรแนวตั้งที่ตกลงมาทีละตัว */
+function createRain(){
+  const phrase="HAPPYBIRTHDAY";
+
+  for(let i=0;i<16;i++){
+    const column=document.createElement("div");
+    column.className="rain-column";
+
+    const size=14+Math.random()*12;
+    column.style.left=(4+Math.random()*92)+"%";
+    column.style.fontSize=size+"px";
+
+    const duration=13+Math.random()*10;
+    column.style.animationDuration=duration+"s";
+    column.style.animationDelay=(-Math.random()*18)+"s";
+
+    phrase.split("").forEach((character,index)=>{
+      const letter=document.createElement("span");
+      letter.textContent=character;
+      letter.style.setProperty("--delay",(index*.16)+"s");
+      column.appendChild(letter);
+
+      /* เว้นช่องระหว่าง HAPPY กับ BIRTHDAY */
+      if(index===4){
+        const space=document.createElement("span");
+        space.className="letter-space";
+        space.textContent="";
+        column.appendChild(space);
+      }
+    });
+
+    rain.appendChild(column);
+  }
+}
+
+createRain();
+
+let finished=false;
+
+blow.addEventListener("click",()=>{
+  if(finished)return;
+  finished=true;
+
+  /* ดับเทียน */
+  flame.style.display="none";
+  candleLight.classList.add("off");
+  intro.style.opacity="0";
+  blow.style.opacity="0";
+  blow.style.pointerEvents="none";
+
+  setTimeout(()=>{
+    intro.style.display="none";
+  },700);
+
+  /* เค้กค่อย ๆ ลอยขึ้นมา */
+  setTimeout(()=>{
+    scene.classList.add("bright");
+    cakeArea.classList.add("rise");
+  },1800);
+
+  /* ข้อความและพลุ */
+  setTimeout(()=>{
+    message.classList.add("show");
+    fireworks();
+    setInterval(fireworks,2500);
+  },3700);
+});
+
+function fireworks(){
+  for(let i=0;i<3;i++){
+    const fire=document.createElement("div");
+    fire.className="firework";
+    fire.style.left=(10+Math.random()*80)+"%";
+    fire.style.top=(12+Math.random()*55)+"%";
+    scene.appendChild(fire);
+
+    setTimeout(()=>fire.remove(),1600);
+  }
+}
+</script>
+</body>
+</html>
