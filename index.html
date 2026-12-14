@@ -29,11 +29,9 @@ body{
 }
 
 .scene.bright{
-  background:
-    radial-gradient(ellipse at 50% 72%,#653b70 0%,#291936 43%,#080511 100%);
+  background:radial-gradient(ellipse at 50% 72%,#653b70 0%,#291936 43%,#080511 100%);
 }
 
-/* แสงเทียน */
 .candle-light{
   position:absolute;
   z-index:1;
@@ -49,7 +47,6 @@ body{
 }
 .candle-light.off{opacity:0}
 
-/* ดาวพื้นหลัง */
 .stars{
   position:absolute;
   inset:0;
@@ -64,7 +61,6 @@ body{
 }
 .bright .stars{opacity:.55}
 
-/* ตัวอักษรแนวตั้งด้านหลัง */
 .rain{
   position:absolute;
   inset:0;
@@ -108,7 +104,6 @@ body{
   to{transform:translateY(130vh)}
 }
 
-/* ลำแสง */
 .light-beams{
   position:absolute;
   inset:0;
@@ -127,12 +122,7 @@ body{
   width:34%;
   height:85%;
   transform-origin:top center;
-  background:linear-gradient(
-    to bottom,
-    #ffe5fa22,
-    #e8a7ff0c 65%,
-    transparent
-  );
+  background:linear-gradient(to bottom,#ffe5fa22,#e8a7ff0c 65%,transparent);
   filter:blur(15px);
   clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);
   animation:beamMove 7s ease-in-out infinite alternate;
@@ -150,7 +140,6 @@ body{
   to{opacity:.85}
 }
 
-/* วงแหวนเรืองแสง */
 .magic-ring{
   position:absolute;
   z-index:4;
@@ -161,10 +150,7 @@ body{
   border:1px solid #f5b8ff77;
   border-radius:50%;
   transform:translate(-50%,-50%) rotateX(62deg);
-  box-shadow:
-    0 0 15px #e5a4ff66,
-    inset 0 0 25px #d78aff44,
-    0 0 60px #c77aff33;
+  box-shadow:0 0 15px #e5a4ff66,inset 0 0 25px #d78aff44,0 0 60px #c77aff33;
   opacity:0;
   transition:opacity 2s;
 }
@@ -192,7 +178,6 @@ body{
   to{rotate:360deg}
 }
 
-/* ประกายแสง */
 .particles{
   position:absolute;
   inset:0;
@@ -216,7 +201,6 @@ body{
   to{opacity:1;transform:scale(1.3) rotate(45deg)}
 }
 
-/* กลีบดอกไม้ */
 .petals{
   position:absolute;
   inset:0;
@@ -246,7 +230,6 @@ body{
   100%{transform:translateY(110vh) rotate(700deg);opacity:0}
 }
 
-/* เทียนเริ่มต้น */
 .intro{
   position:absolute;
   z-index:10;
@@ -311,7 +294,6 @@ body{
   transition:opacity .5s;
 }
 
-/* แสงใต้เค้ก */
 .glow{
   position:absolute;
   z-index:6;
@@ -327,7 +309,6 @@ body{
 }
 .bright .glow{opacity:1}
 
-/* พื้นที่เค้ก */
 .cake-area{
   position:absolute;
   z-index:8;
@@ -355,7 +336,6 @@ body{
   filter:drop-shadow(0 15px 18px #000a);
 }
 
-/* ชั้นเค้ก */
 .tier{
   position:relative;
   display:flex;
@@ -370,7 +350,6 @@ body{
 .tier.middle{width:76%;z-index:2}
 .tier.bottom{width:94%;z-index:1}
 
-/* เนื้อเค้กจากตัวหนังสือ */
 .word-row{
   position:relative;
   display:block;
@@ -382,26 +361,12 @@ body{
   font-family:Georgia,serif;
   font-weight:1000;
   letter-spacing:-.7px;
-  background:linear-gradient(
-    180deg,
-    #fffdf4 0%,
-    #ffe6ee 13%,
-    #f8a9d0 32%,
-    #dc78b0 52%,
-    #a94e89 75%,
-    #71345f 100%
-  );
+  background:linear-gradient(180deg,#fffdf4 0%,#ffe6ee 13%,#f8a9d0 32%,#dc78b0 52%,#a94e89 75%,#71345f 100%);
   background-clip:text;
   -webkit-background-clip:text;
   color:transparent;
   -webkit-text-stroke:.5px #ffe5f3;
-  text-shadow:
-    0 1px 0 #f6c1dc,
-    0 2px 0 #d87eaf,
-    0 4px 0 #a64d82,
-    0 6px 0 #713653,
-    0 8px 5px #35152e,
-    0 0 12px #ffb7e5;
+  text-shadow:0 1px 0 #f6c1dc,0 2px 0 #d87eaf,0 4px 0 #a64d82,0 6px 0 #713653,0 8px 5px #35152e,0 0 12px #ffb7e5;
 }
 
 .tier.top .word-row{font-size:clamp(11px,1.8vw,19px)}
@@ -411,7 +376,6 @@ body{
 .word-row:nth-child(odd){filter:brightness(1.08)}
 .word-row:nth-child(even){filter:brightness(.94)}
 
-/* เทียนบนเค้ก */
 .top-candle{
   position:absolute;
   z-index:10;
@@ -438,7 +402,6 @@ body{
   animation:flicker .15s infinite alternate;
 }
 
-/* เงาใต้เค้ก */
 .cake-shadow{
   position:absolute;
   bottom:-12px;
@@ -449,7 +412,6 @@ body{
   filter:blur(8px);
 }
 
-/* ข้อความด้านบน */
 .message{
   position:absolute;
   z-index:15;
@@ -477,14 +439,14 @@ body{
 .frog-photo{
   position:absolute;
   z-index:14;
-  top:21%;
+  top:22%;
   left:50%;
-  width:clamp(110px,14vw,155px);
-  max-height:19vh;
+  width:clamp(120px,19vw,190px);
+  max-height:23vh;
   object-fit:contain;
   transform:translate(-50%,15px);
   opacity:0;
-  filter:drop-shadow(0 0 12px #a8ffbd88);
+  filter:drop-shadow(0 0 15px #b7ffcc66);
   transition:opacity 1.5s,transform 1.5s;
   pointer-events:none;
 }
@@ -492,15 +454,14 @@ body{
 .frog-photo.show{
   opacity:1;
   transform:translate(-50%,0);
-  animation:frogFloat 3s ease-in-out infinite;
+  animation:frogFloat 3s ease-in-out infinite alternate;
 }
 
 @keyframes frogFloat{
-  0%,100%{translate:0 0}
-  50%{translate:0 -9px}
+  from{margin-top:0}
+  to{margin-top:10px}
 }
 
-/* พลุ */
 .firework{
   position:absolute;
   z-index:12;
@@ -508,15 +469,7 @@ body{
   height:5px;
   border-radius:50%;
   background:#fff;
-  box-shadow:
-    0 -35px #ffb8e8,
-    25px -25px #ffe9a9,
-    35px 0 #fff,
-    25px 25px #ffb8e8,
-    0 35px #ffe9a9,
-    -25px 25px #fff,
-    -35px 0 #ffb8e8,
-    -25px -25px #ffe9a9;
+  box-shadow:0 -35px #ffb8e8,25px -25px #ffe9a9,35px 0 #fff,25px 25px #ffb8e8,0 35px #ffe9a9,-25px 25px #fff,-35px 0 #ffb8e8,-25px -25px #ffe9a9;
   animation:boom 1.5s ease-out forwards;
 }
 
@@ -525,7 +478,6 @@ body{
   100%{transform:scale(1.8);opacity:0}
 }
 
-/* มือถือ */
 @media(max-width:600px){
   .cake-area{
     width:94vw;
@@ -543,13 +495,13 @@ body{
   .magic-ring{width:85vw;top:67%}
   .frog-photo{
     top:21%;
-    width:115px;
-    max-height:17vh;
+    width:140px;
+    max-height:20vh;
   }
 }
 
 @media(prefers-reduced-motion:reduce){
-  .magic-ring,.beam,.sparkle,.petal,.rain-column,.rain-column span,.frog-photo.show{
+  .magic-ring,.beam,.sparkle,.petal,.rain-column,.rain-column span{
     animation-duration:30s!important;
   }
 }
@@ -583,11 +535,10 @@ body{
   <button class="blow" id="blow">เป่าเทียน ✨</button>
 
   <div class="message" id="message">
-    <h1>HAPPY BIRTHDAY 2 P'GIFT</h1>
+    <h1>HAPPY BIRTHDAY 2U P'GIFT</h1>
   </div>
 
-  <!-- รูปกบ ใช้ชื่อไฟล์ frog.PNG -->
-  <img src="frog.PNG" class="frog-photo" id="frogPhoto" alt="Frog">
+  <img src="frog.png.PNG" class="frog-photo" id="frogPhoto" alt="Frog">
 
   <div class="cake-area" id="cakeArea">
     <div class="cake">
