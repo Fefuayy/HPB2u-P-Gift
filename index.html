@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday P'Gift</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #02010a;
+  color: white;
+  font-family: Arial, sans-serif;
+  transition: background 3s ease;
+}
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at center, #17102c 0%, #05030d 55%, #000 100%);
+  transition: background 3s ease;
+}
+.scene.bright {
+  background:
+    radial-gradient(ellipse at center,
+      #684080 0%,
+      #251438 38%,
+      #090615 80%,
+      #02010a 100%);
+}
+/* ดาว */
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white 90%, transparent),
+    radial-gradient(2px 2px at 70% 20%, white 90%, transparent),
+    radial-gradient(2px 2px at 80% 70%, white 90%, transparent),
+    radial-gradient(2px 2px at 30% 80%, white 90%, transparent),
+    radial-gradient(2px 2px at 50% 50%, white 90%, transparent);
+  background-size: 180px 180px;
+  opacity: .4;
+  animation: twinkle 3s infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: .15; }
+  to { opacity: .7; }
+}
+/* แสง */
+.glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: #ffb7ed;
+  filter: blur(100px);
+  opacity: 0;
+  transition: opacity 4s ease;
+}
+.bright .glow {
+  opacity: .35;
+}
+/* เทียน */
+.candle-area {
+  position: absolute;
+  bottom: 12%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+  transition: opacity 1s ease, transform 1s ease;
+}
+.candle {
+  width: 22px;
+  height: 105px;
+  border-radius: 7px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff1d6 0px,
+    #fff1d6 8px,
+    #ff9fcf 8px,
+    #ff9fcf 16px
+  );
+  box-shadow: 0 0 20px #ff9fcf;
+  position: relative;
+}
+.wick {
+  width: 3px;
+  height: 13px;
+  background: #333;
+  position: absolute;
+  top: -11px;
+  left: 9px;
+}
+.flame {
+  position: absolute;
+  width: 20px;
+  height: 32px;
+  background: radial-gradient(ellipse at 50% 70%, #fff 0%, #ffe77b 35%, #ff8a24 70%, transparent 100%);
+  border-radius: 50% 50% 45% 45%;
+  top: -42px;
+  left: 1px;
+  filter: drop-shadow(0 0 15px #ffb52e);
+  animation: flicker .15s infinite alternate;
+}
+@keyframes flicker {
+  from { transform: scale(1) rotate(-4deg); }
+  to { transform: scale(.85, 1.1) rotate(4deg); }
+}
+.candle-shadow {
+  width: 100px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffb2e8;
+  filter: blur(20px);
+  margin-top: 10px;
+}
+/* ปุ่ม */
+.blow-btn {
+  position: absolute;
+  bottom: 4%;
+  padding: 14px 35px;
+  border: 1px solid #ffe4a8;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #ffe4a8, #d79a48);
+  color: #29152c;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 25px #ffc66c66;
+  z-index: 10;
+  transition: .3s;
+}
+.blow-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 35px #ffc66c;
+}
+.intro-text {
+  position: absolute;
+  top: 17%;
+  text-align: center;
+  color: #ffe7c2;
+  letter-spacing: 4px;
+  font-size: 14px;
+  z-index: 3;
+}
+/* เค้ก */
+.cake-wrap {
+  position: absolute;
+  bottom: -500px;
+  width: 310px;
+  height: 330px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 900px;
+  opacity: 0;
+  z-index: 4;
+}
+.cake-wrap.rise {
+  animation: cakeRise 3s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes cakeRise {
+  0% {
+    bottom: -500px;
+    opacity: 0;
+    transform: scale(.7) rotateX(15deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    bottom: 17%;
+    opacity: 1;
+    transform: scale(1) rotateX(0);
+  }
+}
+.cake {
+  position: relative;
+  width: 250px;
+  height: 190px;
+  transform-style: preserve-3d;
+}
+/* ชั้นล่าง */
+.cake-bottom {
+  position: absolute;
+  width: 250px;
+  height: 105px;
+  bottom: 0;
+  background: linear-gradient(90deg, #9d397c, #f7a8d7 45%, #a63c83);
+  border-radius: 12px 12px 35px 35px;
+  box-shadow: inset -15px 0 20px #67214d, 0 25px 30px #0008;
+}
+.cake-bottom::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  width: 250px;
+  height: 45px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #ffbde3, #fff0fa, #d76db0);
+}
+/* ชั้นบน */
+.cake-top {
+  position: absolute;
+  width: 190px;
+  height: 75px;
+  left: 30px;
+  bottom: 85px;
+  border-radius: 12px 12px 25px 25px;
+  background: linear-gradient(90deg, #6d3caa, #c89bff 50%, #7843b5);
+  box-shadow: inset -12px 0 18px #48236e;
+}
+.cake-top::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  width: 190px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #e4caff, #fff, #bd94f2);
+}
+/* ครีมไหล */
+.cream {
+  position: absolute;
+  top: -2px;
+  left: 20px;
+  width: 210px;
+  height: 25px;
+  border-radius: 50%;
+  background: #fff0fa;
+  z-index: 2;
+}
+.cream span {
+  position: absolute;
+  width: 18px;
+  height: 30px;
+  background: #fff0fa;
+  border-radius: 0 0 15px 15px;
+}
+.cream span:nth-child(1) { left: 20px; height: 35px; }
+.cream span:nth-child(2) { left: 75px; height: 27px; }
+.cream span:nth-child(3) { left: 140px; height: 34px; }
+.cream span:nth-child(4) { left: 180px; height: 26px; }
+/* ตกแต่งหน้าเค้ก */
+.cherry {
+  position: absolute;
+  top: -35px;
+  left: 80px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffb5d2, #d41458 70%);
+  box-shadow: 0 0 10px #ff4e91;
+  z-index: 4;
+}
+.cherry::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 15px;
+  border-left: 2px solid #8bd17c;
+  border-radius: 50%;
+  top: -12px;
+  left: 8px;
+}
+/* เทียนบนเค้ก */
+.cake-candle {
+  position: absolute;
+  width: 9px;
+  height: 48px;
+  background: repeating-linear-gradient(
+    45deg, white 0 5px, #f2a4d2 5px 10px
+  );
+  left: 120px;
+  top: -65px;
+  border-radius: 4px;
+}
+.cake-candle::before {
+  content: "";
+  position
